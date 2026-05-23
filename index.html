@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Nook</title>
+    <meta name="description" content="A cozy, dark-themed book tracking application.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <h1>Book Nook</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search for a book or author...">
+            <button id="searchBtn">Search</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="searchResultsSection" class="hidden">
+            <h2>Search Results</h2>
+            <div id="searchResults" class="book-grid">
+                <!-- Search results will populate here -->
+            </div>
+            <div id="searchLoader" class="loader hidden">Loading...</div>
+        </section>
+
+        <section id="myNookSection">
+            <h2 class="section-title">My Nook</h2>
+            <div class="shelf-container">
+                <div class="vines-overlay"></div>
+                <div id="readingList" class="book-grid shelf-content">
+                    <!-- Saved books will populate here -->
+                </div>
+                <div class="wood-shelf"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Load module scripts -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

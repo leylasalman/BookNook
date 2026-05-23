@@ -1,0 +1,292 @@
+:root {
+    --bg-color: #0f1311;
+    --text-primary: #e0e6e2;
+    --text-secondary: #a3b3a9;
+    --accent-color: #3b704c;
+    --accent-hover: #4a8d5f;
+    --shelf-top: #4a3320;
+    --shelf-face: #312012;
+    --shelf-shadow: #140d07;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(15, 19, 17, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h1 {
+    font-size: 2rem;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.search-container {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-container input {
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    width: 300px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-container input:focus {
+    border-color: var(--accent-color);
+}
+
+.search-container button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    border: none;
+    background: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.search-container button:hover {
+    background: var(--accent-hover);
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 2rem 3rem;
+}
+
+section {
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #e0e6e2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Grid Layout */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+/* Book Cards */
+.book-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.book-cover {
+    width: 130px;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    margin-bottom: 1rem;
+    background: #2a2a2a; /* Placeholder */
+}
+
+.book-info {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-author {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+/* Actions */
+.card-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.btn {
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+}
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+}
+.btn-secondary:hover {
+    background: rgba(59, 112, 76, 0.1);
+}
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid #8d4a4a;
+    color: #e08c8c;
+}
+.btn-danger:hover {
+    background: rgba(141, 74, 74, 0.1);
+}
+
+.status-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+}
+
+.status-toggle select {
+    background: transparent;
+    border: none;
+    color: var(--accent-color);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+.status-toggle select option {
+    background: var(--bg-color);
+    color: var(--text-primary);
+}
+
+/* The Shelf Aesthetic */
+.shelf-container {
+    position: relative;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.wood-shelf {
+    position: absolute;
+    bottom: -15px; /* Adjust based on content */
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--shelf-top) 0%, var(--shelf-face) 40%, var(--shelf-shadow) 100%);
+    border-radius: 3px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.7), inset 0 2px 2px rgba(255,255,255,0.1);
+    z-index: 1;
+}
+
+.shelf-content {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(0,0,0,0.5); /* Shelf contact shadow */
+}
+
+/* Vines */
+.vines-overlay {
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    right: -10px;
+    height: 100px;
+    background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 Q50,40 100,10 T150,30 T200,5 T250,45 T300,15 T350,35 T400,0 T450,25 T500,10 T550,50 T600,20 T650,40 T700,5 T750,35 T800,15 T850,45 T900,10 T950,30 T1000,0' fill='none' stroke='%231b3a24' stroke-width='4'/%3E%3Cpath d='M0,0 Q60,30 120,5 T180,40 T240,15 T300,50 T360,20 T420,35 T480,10 T540,45 T600,25 T660,15 T720,40 T780,10 T840,30 T900,5 T960,45 T1000,20' fill='none' stroke='%2322472d' stroke-width='3' opacity='0.7'/%3E%3C/svg%3E");
+    background-size: 1000px 100px;
+    background-repeat: repeat-x;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* Loader */
+.loader {
+    text-align: center;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    margin: 2rem 0;
+    font-weight: 600;
+}
